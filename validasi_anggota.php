@@ -1,81 +1,61 @@
 <?php
 
-/**
- * Mengembalikan daftar jenis anggota yang valid.
- *
- * @return array<int, string>
- */
-function daftar_jenis_anggota(): array
-{
+function daftar_jenis_anggota() {
     return ["Mahasiswa", "Dosen", "Tenaga Kependidikan"];
 }
 
-/**
- * Mengambil dan membersihkan input data anggota dari array POST.
- *
- * @param array<string, mixed> $post
- * @return array<string, string>
- */
-function ambil_input_anggota(array $post): array
-{
-    $fields = ["no_anggota", "nama_lengkap", "email", "no_hp", "jenis_anggota", "alamat"];
-    $data = [];
-
-    foreach ($fields as $field) {
-        $data[$field] = isset($post[$field]) ? trim((string) $post[$field]) : "";
-    }
+function ambil_input_anggota($post) {
+    $data = [
+        "no_anggota"    => trim($post["no_anggota"] ?? ""),
+        "nama_lengkap"  => trim($post["nama_lengkap"] ?? ""),
+        "email"         => trim($post["email"] ?? ""),
+        "no_hp"         => trim($post["no_hp"] ?? ""),
+        "jenis_anggota" => trim($post["jenis_anggota"] ?? ""),
+        "alamat"        => trim($post["alamat"] ?? "")
+    ];
 
     return $data;
 }
 
-/**
- * Memvalidasi data anggota dan mengembalikan daftar pesan kesalahan.
- *
- * @param array<string, string> $data
- * @return array<int, string>
- */
-function validasi_data_anggota(array $data): array
-{
+function validasi_data_anggota($data) {
     $errors = [];
 
-    if ($data["no_anggota"] === "") {
-        $errors[] = "Nomor anggota tidak boleh kosong.";
-    } elseif (!ctype_digit($data["no_anggota"])) {
-        $errors[] = "Nomor anggota hanya boleh berisi angka.";
+    if (empty($data["no_anggota"])) {
+        $errors[] = "Nomor anggota wajib diisi.";
+    } elseif (!is_numeric($data["no_anggota"])) {
+        $errors[] = "Nomor anggota harus berupa angka.";
     } elseif (strlen($data["no_anggota"]) > 15) {
         $errors[] = "Nomor anggota maksimal 15 digit.";
     }
 
-    if ($data["nama_lengkap"] === "") {
-        $errors[] = "Nama lengkap tidak boleh kosong.";
+    if (empty($data["nama_lengkap"])) {
+        $errors[] = "Nama lengkap wajib diisi.";
     } elseif (strlen($data["nama_lengkap"]) > 100) {
         $errors[] = "Nama lengkap maksimal 100 karakter.";
     }
 
-    if ($data["email"] === "") {
-        $errors[] = "Email tidak boleh kosong.";
+    if (empty($data["email"])) {
+        $errors[] = "Email wajib diisi.";
     } elseif (!filter_var($data["email"], FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Format email tidak valid.";
     } elseif (strlen($data["email"]) > 100) {
         $errors[] = "Email maksimal 100 karakter.";
     }
 
-    if ($data["no_hp"] === "") {
-        $errors[] = "Nomor HP tidak boleh kosong.";
-    } elseif (!ctype_digit($data["no_hp"])) {
-        $errors[] = "Nomor HP hanya boleh berisi angka.";
+    if (empty($data["no_hp"])) {
+        $errors[] = "Nomor HP wajib diisi.";
+    } elseif (!is_numeric($data["no_hp"])) {
+        $errors[] = "Nomor HP harus berupa angka.";
     } elseif (strlen($data["no_hp"]) < 10 || strlen($data["no_hp"]) > 13) {
         $errors[] = "Nomor HP harus 10 sampai 13 digit.";
     }
 
-    if ($data["jenis_anggota"] === "") {
-        $errors[] = "Jenis anggota wajib dipilih.";
-    } elseif (!in_array($data["jenis_anggota"], daftar_jenis_anggota(), true)) {
-        $errors[] = "Jenis anggota tidak valid.";
+    if (!in_array($data["jenis_anggota"], daftar_jenis_anggota())) {
+        $errors[] = "Pilih jenis anggota yang valid.";
     }
 
-    if ($data["alamat"] === "") {
-        $errors[] = "Alamat tidak boleh kosong.";
+    if (empty($data["alamat"])) {
+        $errors[] = "Alamat wajib diisi.";
     }
 
     return $errors;
