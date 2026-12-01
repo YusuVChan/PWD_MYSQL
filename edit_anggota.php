@@ -1,6 +1,7 @@
 <?php
 require_once "koneksi.php";
 require_once "validasi_anggota.php";
+require_once "auth.php";
 
 $errors = [];
 $pesan_db = "";

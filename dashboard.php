@@ -1,3 +1,8 @@
+<?php
+
+require_once "auth.php";
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +22,12 @@
         </form>
         <form action="form_anggota.php" method="POST">
             <button type="submit" class="btn-submit">Form Input Data</button>
+        </form>
+        <form action="form_buat_admin.php" method="POST">
+            <button type="submit" class="btn-submit">Form Buat Admin</button>
+        </form>
+        <form action="logout.php" method="POST">
+            <button type="submit" class="btn-submit">Logout</button>
         </form>
     </main> 
 </body>

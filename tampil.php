@@ -1,5 +1,6 @@
 <?php
 require_once "koneksi.php";
+require_once "auth.php";
 
 $sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat FROM anggota ORDER BY id DESC";
 
